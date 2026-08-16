@@ -1,0 +1,127 @@
+[
+  {
+    "type": "function",
+    "name": "verify_customer",
+    "description": "Verify the customer's identity. This is the only action that can move the conversation from unverified to authenticated.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "Internal customer ID supplied by the call context."
+        },
+        "verification_value": {
+          "type": "string",
+          "description": "Approved identity verification value provided by the customer."
+        }
+      },
+      "required": [
+        "customer_id",
+        "verification_value"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "get_account_details",
+    "description": "Retrieve overdue account details. Backend rejects requests unless the customer is authenticated.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "Authenticated internal customer ID."
+        }
+      },
+      "required": [
+        "customer_id"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "log_promise_to_pay",
+    "description": "Record a confirmed promise to pay. Call only after the customer explicitly confirms amount and date.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Promised payment amount in INR."
+        },
+        "promise_date": {
+          "type": "string",
+          "description": "Promised payment date in YYYY-MM-DD format."
+        }
+      },
+      "required": [
+        "customer_id",
+        "amount",
+        "promise_date"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "send_payment_link",
+    "description": "Send a payment link after authentication and customer consent.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "sms"
+          ],
+          "description": "Delivery channel."
+        }
+      },
+      "required": [
+        "customer_id",
+        "channel"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "mark_disposition",
+    "description": "Record the final outcome of the call.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string"
+        },
+        "disposition": {
+          "type": "string",
+          "enum": [
+            "PTP",
+            "CANNOT_PAY",
+            "DISPUTE",
+            "ALREADY_PAID",
+            "WRONG_PERSON",
+            "DNC",
+            "CALLBACK",
+            "ESCALATED",
+            "NO_ANSWER",
+            "VOICEMAIL"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "customer_id",
+        "disposition",
+        "notes"
+      ]
+    }
+  }
+]
